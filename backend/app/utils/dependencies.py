@@ -30,9 +30,8 @@ def get_current_user(request: Request, db=Depends(get_db)) -> User:
 
     return user
 
-
+# --- funtion by which only admin can add and update role ---
 def require_admin(user: User = Depends(get_current_user)) -> User:
-    """Sirf Admin role (id 0) wale users aage ja sakte hain."""
     if user.role_id != ADMIN_ROLE:
         raise HTTPException(status_code=403, detail="Admin access required")
     return user

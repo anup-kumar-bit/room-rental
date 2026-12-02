@@ -7,11 +7,6 @@ class CreateRoleRequest(BaseModel):
     role_name: str = Field(min_length=1, max_length=50)
 
 
-class AdminRole(BaseModel):
-    id: int
-    role_name: str = Field(min_length=1, max_length=50)
-
-
 # ========================== RESPONSE SCHEMA ==============================
 class AdminRoleResponse(BaseModel):
     id: int
